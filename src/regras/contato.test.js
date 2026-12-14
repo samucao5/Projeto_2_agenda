@@ -46,3 +46,4 @@ test('formata aniversário da Fernanda', () => {
 test('retorna sem data para Daniel', () => {
   expect(formatarAniversario(contatos[10])).toBe('sem data');
 });
+
