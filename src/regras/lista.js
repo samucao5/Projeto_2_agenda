@@ -12,6 +12,8 @@
 //   aniversariantesDoMes(contatos, mes)  quem faz aniversário no mês, do dia menor ao maior
 //
 // O que cada uma recebe e devolve, com exemplos, está no enunciado do Projeto 2.
+import { inicial } from './texto.js';
+
 export function nomesDosContatos(contatos) {
   return contatos.map((contato) => contato.nome);
 }
@@ -37,3 +39,20 @@ export function ordenarPorNome(contatos) {
   return copia;
 }
 
+export function agruparPorLetra(contatos) {
+  return contatos.reduce((grupos, contato) => {
+    const letra = inicial(contato.nome);
+    if (grupos[letra] === undefined) {
+      grupos[letra] = [];
+    }
+    grupos[letra].push(contato);
+    return grupos;
+  }, {});
+}
+
+export function aniversariantesDoMes(contatos, mes) {
+  return contatos
+    .filter((contato) => contato.aniversario !== null)
+    .filter((contato) => contato.aniversario.mes === mes)
+    .sort((a, b) => a.aniversario.dia - b.aniversario.dia);
+}

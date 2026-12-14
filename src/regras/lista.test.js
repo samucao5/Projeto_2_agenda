@@ -1,5 +1,5 @@
 import { contatos } from '../data/contatos.js';
-import { nomesDosContatos, buscarPorId, buscarContatos, ordenarPorNome } from './lista.js';
+import { nomesDosContatos, buscarPorId, buscarContatos, ordenarPorNome, agruparPorLetra, aniversariantesDoMes } from './lista.js';
 
 test('nomesDosContatos devolve os 15 nomes, na ordem da lista', () => {
   const nomes = nomesDosContatos(contatos);
@@ -45,4 +45,32 @@ test('ordenarPorNome não modifica a lista original', () => {
   ordenarPorNome(contatos);
 
   expect(contatos[0].nome).toBe('Mariana Souza');
+});
+
+test('agruparPorLetra: as 12 letras, em ordem, com a lista ordenada', () => {
+  const grupos = agruparPorLetra(ordenarPorNome(contatos));
+  expect(Object.keys(grupos).join('')).toBe('ABCDEFGHJMPR');
+});
+
+test('agruparPorLetra: Álvaro e Ana juntos no A', () => {
+  const grupos = agruparPorLetra(ordenarPorNome(contatos));
+  expect(nomesDosContatos(grupos.A)).toEqual(['Álvaro Mendes', 'Ana Beatriz Costa']);
+});
+
+test('aniversariantes de outubro', () => {
+  expect(nomesDosContatos(aniversariantesDoMes(contatos, 10))).toEqual([
+    'Juliana Ribeiro',
+    'Mariana Souza'
+  ]);
+});
+
+test('aniversariantes de março', () => {
+  expect(nomesDosContatos(aniversariantesDoMes(contatos, 3))).toEqual([
+    'Fernanda Lima',
+    'Bruno Carvalho'
+  ]);
+});
+
+test('contato sem aniversário não aparece', () => {
+  expect(aniversariantesDoMes([contatos[10]], 10)).toEqual([]);
 });
